@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lab 3 · Final challenge — Student dashboard</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Student Dashboard</h1>
+
+  <p>
+    <button id="refresh" type="button">Load dashboard</button>
+    <label>
+      <input id="simulate-failure" type="checkbox">
+      Simulate a failure
+    </label>
+  </p>
+
+  <p class="status" id="status">Press “Load dashboard” to start.</p>
+
+  <div class="dashboard">
+    <section>
+      <h2>Student</h2>
+      <div id="student"></div>
+    </section>
+
+    <section>
+      <h2>Enrolled courses</h2>
+      <ul id="courses"></ul>
+    </section>
+
+    <section>
+      <h2>Upcoming assignments</h2>
+      <ul id="assignments"></ul>
+    </section>
+
+    <section>
+      <h2>Announcements</h2>
+      <ul id="announcements"></ul>
+    </section>
+  </div>
+</body>
+</html>
