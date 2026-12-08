@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Lab 3 · Exercise 12 — Course dashboard</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <h1>Course Dashboard</h1>
+
+  <p>
+    <button id="load" type="button">Load Dashboard</button>
+    <label>
+      <input id="simulate-failure" type="checkbox">
+      Simulate a failure
+    </label>
+  </p>
+
+  <p class="status" id="status"></p>
+
+  <div class="dashboard">
+    <section>
+      <h2>Courses</h2>
+      <ul id="courses"></ul>
+    </section>
+
+    <section>
+      <h2>Announcements</h2>
+      <ul id="announcements"></ul>
+    </section>
+  </div>
+</body>
+</html>
