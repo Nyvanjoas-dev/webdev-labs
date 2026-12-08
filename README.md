@@ -32,7 +32,7 @@
 | 12 | Mini project: Course Dashboard | [exercise12](lab3/exercise12/index.html) |
 | Final | Student Dashboard | [final-challenge](lab3/final-challenge/index.html) |
 
-Answers: [Lab 1](lab1/ANSWERS.md) · [Lab 2 — Git](lab2/ANSWERS.md) · [Lab 3](lab3/ANSWERS.md) · [Lab 4](lab4/ANSWERS.md)
+Answers: [Lab 1](lab1/ANSWERS.md) · [Lab 2 — Git](lab2/ANSWERS.md) · [Lab 3](lab3/ANSWERS.md) · [Lab 4](lab4/ANSWERS.md) · [Lab 6](lab6/ANSWERS.md)
 
 ## Lab 4 — React State, Hooks, and Forms
 
@@ -52,3 +52,23 @@ Answers and predictions: [Lab 4](lab4/ANSWERS.md)
 
 Run the server with `npm run dev` in `lab5/server`, then the client with `npm run dev` in
 `lab5/client`.
+
+## Lab 6 — Authentication: Campus Events With Accounts
+
+| Project | Topic | Open |
+|---|---|---|
+| `lab6/server` | Express + `bcryptjs` + `express-session`: register, login, `/me`, logout, ownership and role checks | [server.js](lab6/server/src/server.js) |
+| `lab6/client` | React login form, session header, conditional Delete buttons, admin panel | [App.jsx](lab6/client/src/App.jsx) |
+| `lab6-challenge` | Final challenge: JWT access token + rotating refresh token | [README](lab6-challenge/README.md) |
+
+Answers: [Lab 6](lab6/ANSWERS.md)
+
+## Lab 7 — Databases: Campus Events Keeps Its Data
+
+| Project | Topic | Open |
+|---|---|---|
+| `lab7/server` | SQLite through `better-sqlite3`, then Drizzle ORM; migrations in `drizzle/` | [server.js](lab7/server/src/server.js) |
+| `lab7/client` | Same React app, plus the **Going?** toggle button | [App.jsx](lab7/client/src/App.jsx) |
+
+Run `npm install`, `npm run db:migrate`, `npm run db:seed`, then `npm run dev` in
+`lab7/server`, and `npm run dev` in `lab7/client`.
