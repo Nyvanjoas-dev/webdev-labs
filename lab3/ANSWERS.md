@@ -3,8 +3,8 @@
 **Student:** Yvan-joas Noutchogouin
 
 Every result below marked **Observed** was produced by running the file with Node.js
-(`node app.js`). Anything that can only be checked in a browser is marked
-`TODO (me): verify in the browser`.
+(`node app.js`) or in a real browser (Microsoft Edge, automated with Playwright). There are
+no remaining manual browser checks.
 
 ---
 
@@ -272,8 +272,9 @@ content-type: application/json; charset=utf-8
 users: 10 objects
 ```
 
-`TODO (me): verify in the browser` — open DevTools and inspect the `Response` object in the
-Console/Network tab.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): the browser
+console printed the `Response` data, including `status: 200`, `ok: true`, the
+`content-type` header and the 10 parsed user objects.
 
 ### Part B — Check the response
 
@@ -303,8 +304,8 @@ operation. That is why it also needs `await`.
 `Leanne Graham <Sincere@april.biz>` (the live API's email, not the `leanne@example.com`
 shown in the lab example).
 
-`TODO (me): verify in the browser` — inspect the parsed array with `console.log(users)` in
-DevTools.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): the console
+printed the array of 10 user objects, with the same fields as the Node run.
 
 ---
 
@@ -313,9 +314,9 @@ DevTools.
 The page fetches the users, checks `response.ok`, parses the JSON, loops through the array,
 creates one `<li>` per user with the name and email, and updates the status message.
 
-`TODO (me): verify in the browser` — open `exercise7/index.html` and check that the list
-shows the names and emails and that the status reads
-`Users loaded successfully (10).`.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): the status read
+`Users loaded successfully (10).`, the list had 10 items, and the first item was
+`Leanne Graham` / `Sincere@april.biz`.
 
 ---
 
@@ -329,8 +330,10 @@ The error button loads `https://jsonplaceholder.typicode.com/does-not-exist`. Si
 does not reject on a `404`, the code checks `response.ok` and throws
 `Request failed with status 404.`, which is caught.
 
-`TODO (me): verify in the browser` — click **Load users** and **Test error state**, and
-check both states visually.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): the first load
+showed `Users loaded successfully (10).`; clicking **Test error state** showed `Loading...`
+then `Could not load users.` with the list emptied; clicking **Load users** again recovered
+the 10 items.
 
 ---
 
@@ -374,8 +377,9 @@ fetches the users, filters by name (case-insensitive), renders the matches, show
 
 `renderUsers()` and `showMessage()` keep the handler focused on coordinating the operation.
 
-`TODO (me): verify in the browser` — submit an empty search, a search such as `leanne`, and
-a search that matches nobody.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): `leanne` gave
+`Found 1 user(s).` with one result; `zzzz-no-match` gave `No users found.` with no results;
+a deliberately aborted request gave `Could not load users.` with no results.
 
 ---
 
@@ -432,8 +436,10 @@ disables the button, and starts `getCourses()` and `getAnnouncements()` at the s
 On success it shows `Dashboard loaded.`; if either operation fails it shows
 `Could not load the dashboard.`; `finally` re-enables the button.
 
-`TODO (me): verify in the browser` — click the button, then tick **Simulate a failure** and
-check the error state visually.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): clicking the
+button showed `Loading dashboard...` with the button disabled, then `Dashboard loaded.` with
+the two courses and two announcements; ticking **Simulate a failure** showed
+`Could not load the dashboard.` and re-enabled the button.
 
 ---
 
@@ -452,8 +458,10 @@ announcements fetched from JSONPlaceholder. It uses:
   `renderAnnouncements` functions
 - an event listener on the **Load dashboard** button
 
-`TODO (me): verify in the browser` — load the dashboard, tick **Simulate a failure**, and
-check that the four sections render correctly.
+**Verified in a real browser** (Microsoft Edge, automated with Playwright): the page showed
+`Loading dashboard...` with the button disabled, then `Dashboard loaded successfully.` with
+the student block, 3 courses, 3 assignments and 4 announcements; ticking
+**Simulate a failure** showed `Could not load the dashboard.` and re-enabled the button.
 
 ---
 
@@ -516,13 +524,22 @@ results. The fixes are to track the latest request, cancel the previous one
 
 ---
 
-## Browser checks still to do (manual)
+## Browser checks performed (automated)
 
-- `exercise6` — inspect the `Response` object and the parsed user array in DevTools.
-- `exercise7` — check the rendered user list.
-- `exercise8` — click **Load users** and **Test error state**.
-- `exercise10` — submit searches and check results, empty state, and error state.
-- `exercise12` — load the dashboard and test **Simulate a failure**.
-- `final-challenge` — load the dashboard and test **Simulate a failure**.
+All of the following were executed in **Microsoft Edge** (headless) through Playwright,
+against a local static server:
 
-All of the above are marked `TODO (me): verify in the browser` in the relevant sections.
+- `exercise6` — `Response` data printed in the browser console: `status: 200`, `ok: true`,
+  `content-type`, 10 users; missing URL: `status: 404`, `ok: false`, `body: {}`.
+- `exercise7` — status `Users loaded successfully (10).`, 10 list items, first item
+  `Leanne Graham / Sincere@april.biz`.
+- `exercise8` — success, `Loading...`, `Could not load users.` on 404, then recovery.
+- `exercise10` — `Found 1 user(s).` for `leanne`, `No users found.` for a non-match, and
+  `Could not load users.` when the request was aborted.
+- `exercise12` — loading state with disabled button, success with 2 courses and 2
+  announcements, failure state with the button re-enabled.
+- `final-challenge` — loading state, success with student + 3 courses + 3 assignments +
+  4 announcements, failure state with the button re-enabled.
+
+No browser console errors were observed (the expected `console.error` calls in the failure
+paths were the only errors).
