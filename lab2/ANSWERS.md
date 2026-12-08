@@ -1,6 +1,6 @@
 # Lab 2 — Git and GitHub: Answers
 
-**Student:** [your name] · **GitHub:** Nyvanjoas-dev
+**Student:** Yvan-joas Noutchogouin · **GitHub:** Nyvanjoas-dev
 
 ## Prediction 5a
 
