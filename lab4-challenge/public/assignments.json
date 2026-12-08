@@ -1,0 +1,6 @@
+[
+  { "id": "a1", "title": "Lab 3 — Async JavaScript", "course": "CS210", "due": "2026-12-10", "done": true },
+  { "id": "a2", "title": "React state exercises", "course": "CS210", "due": "2026-12-12", "done": false },
+  { "id": "a3", "title": "Mobile layout prototype", "course": "CS220", "due": "2026-12-15", "done": false },
+  { "id": "a4", "title": "Linear algebra problem set", "course": "MA201", "due": "2026-12-05", "done": false }
+]

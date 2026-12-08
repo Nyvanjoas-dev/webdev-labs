@@ -1,0 +1,11 @@
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+.course-list { list-style: none; padding: 0; }
+.card { border: 1px solid #ccc; border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; }
+.full { opacity: 0.6; }
+.card button { margin-right: 0.5rem; }
+.error { color: #c0392b; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin: 1rem 0; }
+.toolbar label { display: flex; flex-direction: column; gap: 0.25rem; }
+.toolbar label.inline { flex-direction: row; align-items: center; gap: 0.35rem; }
+form { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.5rem 0; max-width: 24rem; }
+form label { display: flex; flex-direction: column; gap: 0.25rem; }

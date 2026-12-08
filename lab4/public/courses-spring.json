@@ -1,0 +1,5 @@
+[
+  { "id": "cs330", "code": "CS330", "title": "Databases",          "seats": 30, "enrolled": 5 },
+  { "id": "cs340", "code": "CS340", "title": "Computer Networks",  "seats": 25, "enrolled": 25 },
+  { "id": "ph102", "code": "PH102", "title": "Physics II",         "seats": 45, "enrolled": 30 }
+]

@@ -32,4 +32,13 @@
 | 12 | Mini project: Course Dashboard | [exercise12](lab3/exercise12/index.html) |
 | Final | Student Dashboard | [final-challenge](lab3/final-challenge/index.html) |
 
-Answers: [Lab 1](lab1/ANSWERS.md) · [Lab 2 — Git](lab2/ANSWERS.md) · [Lab 3](lab3/ANSWERS.md)
+Answers: [Lab 1](lab1/ANSWERS.md) · [Lab 2 — Git](lab2/ANSWERS.md) · [Lab 3](lab3/ANSWERS.md) · [Lab 4](lab4/ANSWERS.md)
+
+## Lab 4 — React State, Hooks, and Forms
+
+| Project | Topic | Open |
+|---|---|---|
+| `lab4` | DAUST course catalogue (Vite + React; run `npm install` then `npm run dev`) | [lab4](lab4/) |
+| `lab4-challenge` | Assignment Tracker (final challenge) | [README](lab4-challenge/README.md) |
+
+Answers and predictions: [Lab 4](lab4/ANSWERS.md)
