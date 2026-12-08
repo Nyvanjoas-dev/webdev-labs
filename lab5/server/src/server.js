@@ -11,11 +11,11 @@ const events = [
 let nextId = 4;
 
 function sendError(res, status, code, message, details) {
-    const error = { code, message };
-    if (details) {
-        error.details = details;
-}
-return res.status(status).json({error});
+  const error = { code, message };
+  if (details) {
+    error.details = details;
+  }
+  return res.status(status).json({ error });
 }
 
 app.use(express.json());
@@ -62,6 +62,17 @@ app.post("/api/events", (req, res) => {
 
 
   return res.status(201).json(event);
+});
+
+app.delete("/api/events/:id", (req, res) => {
+  const index = events.findIndex((event) => event.id === req.params.id);
+
+  if (index === -1) {
+    return sendError(res, 404, "NOT_FOUND", `No event with id "${req.params.id}".`);
+  }
+
+  events.splice(index, 1);
+  return res.status(204).end();
 });
 
 app.listen(PORT, () => console.log(`Events API on http://localhost:${PORT}`)); 

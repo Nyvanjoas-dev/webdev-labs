@@ -42,3 +42,13 @@ Answers: [Lab 1](lab1/ANSWERS.md) · [Lab 2 — Git](lab2/ANSWERS.md) · [Lab 3]
 | `lab4-challenge` | Assignment Tracker (final challenge) | [README](lab4-challenge/README.md) |
 
 Answers and predictions: [Lab 4](lab4/ANSWERS.md)
+
+## Lab 5 — Full Stack: Campus Events
+
+| Project | Topic | Open |
+|---|---|---|
+| `lab5/server` | Express API on port 3000 (`GET`, `POST`, `DELETE /api/events`) | [server.js](lab5/server/src/server.js) |
+| `lab5/client` | React + Vite on port 5173, `/api` proxy to Express | [App.jsx](lab5/client/src/App.jsx) |
+
+Run the server with `npm run dev` in `lab5/server`, then the client with `npm run dev` in
+`lab5/client`.
