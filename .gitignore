@@ -1,0 +1,12 @@
+# system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# dependencies — reinstalled with npm, never committed
+node_modules/
+
+# temporary files and secrets
+*.tmp
+.env
